@@ -1,0 +1,154 @@
+# =============================================================================
+# File: .github/ISSUE_TEMPLATE/01-false-positive.yml
+# Purpose: Issue form for reporting a website, app, or service that breaks
+#          (false positive) when using this NextDNS set-and-forget config.
+#          The "01-" prefix makes it appear first in the template chooser.
+#
+# Change history:
+#   2026-12-03  Created (user request: add ISSUE_TEMPLATE so users can open
+#               issues from templates). Fields designed by AI to match the
+#               README sections and profile split (Routers & PCs /
+#               Laptops & Phones, Home / Office).
+#
+# Reference: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
+# Note: label "bug" already exists in the repo (labels that don't exist are
+#       simply not applied).
+# =============================================================================
+
+# --- Template metadata (name/description/body are required) -----------------
+name: "🚫 False positive / something broke"
+description: A website, app, or service stops working with this NextDNS config.
+title: "[False positive]: "
+labels: ["bug"]
+
+body:
+  # --- Intro text (display only, not submitted) -----------------------------
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! This config aims for **zero breakage**, so false positives matter.
+
+        **Before you submit:** open your NextDNS **Logs** tab, reproduce the problem, and look for blocked (red) entries. The log shows *which* list or feature blocked the domain — that is the most useful detail you can give.
+
+        > ⚠️ Remove anything private (device names, internal domains, IP addresses, profile IDs) before posting.
+
+  # --- Blocked domain(s) — the key piece of data ----------------------------
+  - type: textarea
+    id: domains
+    attributes:
+      label: Blocked domain(s)
+      description: One domain per line, exactly as shown in the NextDNS Logs.
+      placeholder: |
+        cdn.example.com
+        api.example-bank.vn
+      render: text
+    validations:
+      required: true
+
+  # --- What broke -----------------------------------------------------------
+  - type: input
+    id: affected
+    attributes:
+      label: Affected website / app / service
+      description: What stopped working?
+      placeholder: e.g. Vietcombank app login, Microsoft Teams calls, example.com checkout page
+    validations:
+      required: true
+
+  # --- Which part of the config blocked it ----------------------------------
+  - type: dropdown
+    id: blocked-by
+    attributes:
+      label: Blocked by (from the NextDNS Logs)
+      description: Pick everything the log entry names. Choose "Not sure" if the log doesn't say.
+      multiple: true
+      options:
+        - "Blocklist: HaGeZi - Multi NORMAL"
+        - "Blocklist: OISD"
+        - "Blocklist: ABPVN List"
+        - "Blocklist: hostsVN"
+        - "Security: Threat Intelligence Feeds"
+        - "Security: AI-Driven Threat Detection"
+        - "Security: Algorithmically Generated Domains"
+        - "Security: Dynamic DNS Hostnames"
+        - "Security: Untrusted Certificates"
+        - "Security: Local Network Addresses"
+        - "Security: Cryptocurrency Mining"
+        - "Security: Decentralized Web Gateways"
+        - "Security: Parked Domains"
+        - "Privacy: Block Rotating Ad Domains"
+        - "Parental Control: Categories"
+        - "Settings: Child Sexual Abuse Material (CSAM)"
+        - "Other (explain below)"
+        - "Not sure"
+    validations:
+      required: true
+
+  # --- Which profile variant the reporter uses ------------------------------
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Profile type
+      description: Which variant of the config are you using? (See the Deployment Note in the README.)
+      multiple: true
+      options:
+        - Routers & PCs
+        - Laptops & Phones
+        - Home
+        - Office
+        - Custom / modified
+    validations:
+      required: true
+
+  # --- How NextDNS is connected ---------------------------------------------
+  - type: dropdown
+    id: setup-method
+    attributes:
+      label: How is NextDNS set up?
+      multiple: true
+      options:
+        - iOS / macOS Configuration Profile
+        - Android Private DNS
+        - Windows 11 DoH
+        - Official NextDNS app / CLI
+        - Router (OpenWrt, ASUS Merlin, MikroTik, ...)
+        - Linked IP (plain IPv4)
+        - Other
+    validations:
+      required: false
+
+  # --- Reproduction / details -----------------------------------------------
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, error messages, and whether allowlisting the domain fixed it.
+      placeholder: |
+        1. Open the app and tap "Login"
+        2. Spinner never finishes
+        3. Logs show cdn.example.com blocked by HaGeZi
+        4. Adding it to the Allowlist fixes the problem
+    validations:
+      required: true
+
+  # --- Screenshots (optional) -----------------------------------------------
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots (optional)
+      description: Drag and drop images here, e.g. the NextDNS log entry. Blur any private data.
+    validations:
+      required: false
+
+  # --- Pre-submit checks ----------------------------------------------------
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched [existing issues](https://github.com/khanh0209q/NextDNS-Config-Set-And-Forget/issues?q=is%3Aissue) and this hasn't been reported yet.
+          required: true
+        - label: I confirmed the block in my NextDNS **Logs** (not a network, app, or VPN problem).
+          required: true
+        - label: I removed private information (device names, IPs, profile IDs) from this report.
+          required: true
