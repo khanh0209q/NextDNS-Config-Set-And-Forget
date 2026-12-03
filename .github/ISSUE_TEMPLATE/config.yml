@@ -1,0 +1,32 @@
+# =============================================================================
+# File: .github/ISSUE_TEMPLATE/config.yml
+# Purpose: Configures the "New issue" template chooser for this repository.
+#          - Turns off blank issues for non-maintainers, so reporters must
+#            pick one of the issue forms in this folder.
+#          - Adds contact links for problems that belong to other projects
+#            (NextDNS itself, the blocklist maintainers).
+#
+# Change history:
+#   2026-12-03  Created (user request: add ISSUE_TEMPLATE so users can open
+#               issues from templates). Contact links proposed by AI.
+#
+# Reference: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository
+# Note: takes effect only after it is merged into the default branch (main).
+# =============================================================================
+
+# --- Blank issues ------------------------------------------------------------
+# false = readers/triagers must use a form; maintainers still see
+# "Blank issue" (labelled "Maintainers only").
+blank_issues_enabled: false
+
+# --- External contact links (shown below the forms in the chooser) ----------
+contact_links:
+  - name: NextDNS Help Center
+    url: https://help.nextdns.io/
+    about: Account, billing, outage, or dashboard bugs belong to NextDNS itself, not to this config guide.
+  - name: HaGeZi DNS Blocklists – report a false positive
+    url: https://github.com/hagezi/dns-blocklists/issues
+    about: If a domain is wrongly blocked by HaGeZi Multi NORMAL, the list maintainer can fix it for everyone.
+  - name: OISD Blocklist
+    url: https://oisd.nl/
+    about: Check or report domains blocked by the OISD list.

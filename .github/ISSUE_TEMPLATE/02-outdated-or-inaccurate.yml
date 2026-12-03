@@ -1,0 +1,107 @@
+# =============================================================================
+# File: .github/ISSUE_TEMPLATE/02-outdated-or-inaccurate.yml
+# Purpose: Issue form for reporting README content that is outdated (e.g. the
+#          NextDNS dashboard renamed/moved/removed a setting) or inaccurate
+#          (wrong fact, broken link, typo).
+#
+# Change history:
+#   2026-12-03  Created (user request: add ISSUE_TEMPLATE so users can open
+#               issues from templates). Section list mirrors README headings.
+#
+# Reference: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
+# Note: label "documentation" already exists in the repo.
+# =============================================================================
+
+# --- Template metadata ------------------------------------------------------
+name: "📝 Outdated or inaccurate info"
+description: The README no longer matches the NextDNS dashboard, or something in it is wrong.
+title: "[Docs]: "
+labels: ["documentation"]
+
+body:
+  # --- Intro text -----------------------------------------------------------
+  - type: markdown
+    attributes:
+      value: |
+        NextDNS changes its dashboard often (new, renamed, or retired settings). Help keep this guide in sync!
+
+  # --- Which README section -------------------------------------------------
+  - type: dropdown
+    id: section
+    attributes:
+      label: README section
+      options:
+        - 1. Security
+        - 2. Privacy – Blocklists
+        - 2. Privacy – Privacy Toggles
+        - 3. Parental Control
+        - 3. Denylist & Allowlist
+        - 4. Settings & Performance – Logs & Block Page
+        - 4. Settings & Performance – Performance & Miscellaneous
+        - 5. Deployment Note
+        - References / links
+        - Other
+    validations:
+      required: true
+
+  # --- Kind of problem ------------------------------------------------------
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of problem
+      options:
+        - Setting was renamed or moved in the NextDNS dashboard
+        - Setting was removed from the NextDNS dashboard
+        - New setting is missing from the guide
+        - Incorrect or outdated explanation
+        - Broken link
+        - Typo / wording
+    validations:
+      required: true
+
+  # --- Setting name ---------------------------------------------------------
+  - type: input
+    id: setting
+    attributes:
+      label: Setting / row name
+      description: As written in the README (or in the dashboard, for a new setting).
+      placeholder: e.g. "High-Risk TLDs"
+    validations:
+      required: false
+
+  # --- Current vs. correct --------------------------------------------------
+  - type: textarea
+    id: current
+    attributes:
+      label: What the README says now
+      description: Quote the text or describe it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should say
+      description: Describe what you see in the dashboard or what the correct information is.
+    validations:
+      required: true
+
+  # --- Evidence -------------------------------------------------------------
+  - type: textarea
+    id: source
+    attributes:
+      label: Source / evidence
+      description: A link (NextDNS help page, changelog, list maintainer post) or a screenshot of the dashboard. Blur your profile ID.
+    validations:
+      required: true
+
+  # --- Pre-submit checks ----------------------------------------------------
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched [existing issues](https://github.com/khanh0209q/NextDNS-Config-Set-And-Forget/issues?q=is%3Aissue) and this hasn't been reported yet.
+          required: true
+        - label: I checked the latest version of the README on the `main` branch.
+          required: true

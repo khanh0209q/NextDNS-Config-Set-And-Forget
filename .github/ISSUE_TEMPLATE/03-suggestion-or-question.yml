@@ -1,0 +1,97 @@
+# =============================================================================
+# File: .github/ISSUE_TEMPLATE/03-suggestion-or-question.yml
+# Purpose: Issue form for proposing a change to the recommended config
+#          (turn a setting ON/OFF, add/remove a blocklist, etc.) or asking a
+#          question about why a setting was chosen.
+#
+# Change history:
+#   2026-12-03  Created (user request: add ISSUE_TEMPLATE so users can open
+#               issues from templates). Combines suggestion + question in one
+#               form; the "Type" dropdown tells them apart.
+#
+# Reference: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
+# Note: label "enhancement" is applied automatically; maintainers can swap it
+#       for the existing "question" label when the issue is a question.
+# =============================================================================
+
+# --- Template metadata ------------------------------------------------------
+name: "💡 Suggestion or question"
+description: Propose a config change, or ask why a setting is configured a certain way.
+title: "[Suggestion]: "
+labels: ["enhancement"]
+
+body:
+  # --- Intro text -----------------------------------------------------------
+  - type: markdown
+    attributes:
+      value: |
+        Suggestions are weighed against the core philosophy: **set-and-forget with minimal false positives**, not maximum blocking at any cost.
+
+  # --- Suggestion vs. question ----------------------------------------------
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Suggestion – change a setting
+        - Suggestion – add or remove a blocklist
+        - Suggestion – add a new section / profile variant
+        - Question
+    validations:
+      required: true
+
+  # --- Setting concerned ----------------------------------------------------
+  - type: input
+    id: setting
+    attributes:
+      label: Setting / blocklist concerned
+      placeholder: e.g. "Newly Registered Domains" or "HaGeZi - Multi PRO"
+    validations:
+      required: false
+
+  # --- Proposal / question body ---------------------------------------------
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Your suggestion or question
+      description: What should change (current → proposed), or what would you like to know?
+      placeholder: |
+        Current: Newly Registered Domains = OFF
+        Proposed: ON for the Office profile
+    validations:
+      required: true
+
+  # --- Rationale & trade-offs -----------------------------------------------
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why? Any risk of breakage?
+      description: Benefits, expected false-positive risk, and sources (NextDNS docs, Yokoffing, r/nextdns, your own testing).
+    validations:
+      required: false
+
+  # --- Which profiles it applies to -----------------------------------------
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Applies to
+      multiple: true
+      options:
+        - All profiles
+        - Routers & PCs
+        - Laptops & Phones
+        - Home
+        - Office
+    validations:
+      required: false
+
+  # --- Pre-submit checks ----------------------------------------------------
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched [existing issues](https://github.com/khanh0209q/NextDNS-Config-Set-And-Forget/issues?q=is%3Aissue) and this hasn't been raised yet.
+          required: true
+        - label: I read the "Why I chose this" / "Rationale" column for this setting in the README.
+          required: true
